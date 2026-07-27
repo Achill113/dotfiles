@@ -3,16 +3,22 @@
 set -eEo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OS="$(uname)"
 
-echo "==> Exporting package lists..."
-pacman -Qqe > "$DOTFILES/packages/pacman.txt"
-pacman -Qqm > "$DOTFILES/packages/aur.txt"
+echo "==> Exporting Homebrew package list..."
+brew bundle dump --force --file="$DOTFILES/packages/Brewfile"
 
-echo "==> Backing up Omarchy config..."
-cp ~/.config/omarchy/current/theme.name "$DOTFILES/config/omarchy/current/theme.name" 2>/dev/null || true
-rsync -a --delete ~/.config/omarchy/branding/ "$DOTFILES/config/omarchy/branding/"
-rsync -a --delete ~/.config/omarchy/extensions/ "$DOTFILES/config/omarchy/extensions/"
-rsync -a --delete ~/.config/omarchy/hooks/ "$DOTFILES/config/omarchy/hooks/"
+if [[ "$OS" == "Linux" ]]; then
+  echo "==> Exporting pacman package lists..."
+  pacman -Qqe > "$DOTFILES/packages/pacman.txt"
+  pacman -Qqm > "$DOTFILES/packages/aur.txt"
+
+  echo "==> Backing up Omarchy config..."
+  cp ~/.config/omarchy/current/theme.name "$DOTFILES/config/omarchy/current/theme.name" 2>/dev/null || true
+  rsync -a --delete ~/.config/omarchy/branding/ "$DOTFILES/config/omarchy/branding/"
+  rsync -a --delete ~/.config/omarchy/extensions/ "$DOTFILES/config/omarchy/extensions/"
+  rsync -a --delete ~/.config/omarchy/hooks/ "$DOTFILES/config/omarchy/hooks/"
+fi
 
 echo "==> Backing up Ghostty config..."
 cp ~/.config/ghostty/config "$DOTFILES/config/ghostty/config"
