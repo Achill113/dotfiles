@@ -4,7 +4,7 @@
 # Prerequisites:
 #   1. Install Arch Linux (base system)
 #   2. Run Omarchy installer: curl -sL omarchy.app | bash
-#   3. Clone this repo: git clone --recurse-submodules <your-github-url> ~/dotfiles
+#   3. Clone this repo: git clone --recurse-submodules git@github.com:Achill113/dotfiles.git ~/dotfiles
 #   4. Run: bash ~/dotfiles/restore.sh
 set -eEo pipefail
 
