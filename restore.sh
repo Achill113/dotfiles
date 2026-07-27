@@ -4,11 +4,14 @@
 # Prerequisites:
 #   1. Install Arch Linux (base system)
 #   2. Run Omarchy installer: curl -sL omarchy.app | bash
-#   3. Clone this repo: git clone <your-github-url> ~/dotfiles
+#   3. Clone this repo: git clone --recurse-submodules <your-github-url> ~/dotfiles
 #   4. Run: bash ~/dotfiles/restore.sh
 set -eEo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+echo "==> Initializing submodules..."
+git -C "$DOTFILES" submodule update --init --recursive
 
 if ! command -v omarchy-theme-set &>/dev/null; then
   echo "ERROR: Omarchy is not installed. Run the Omarchy installer first:"
@@ -52,13 +55,21 @@ echo "==> Restoring git config..."
 mkdir -p ~/.config/git
 cp "$DOTFILES/config/git/config" ~/.config/git/config
 
-if [[ ! -d ~/.config/nvim/.git ]]; then
-  echo "==> Cloning neovim config..."
-  rm -rf ~/.config/nvim
-  git clone https://github.com/Achill113/nvim.git ~/.config/nvim
-else
-  echo "==> Neovim config already present, skipping clone."
-fi
+echo "==> Linking neovim config..."
+[[ -e ~/.config/nvim && ! -L ~/.config/nvim ]] && rm -rf ~/.config/nvim
+ln -sfn "$DOTFILES/config/nvim" ~/.config/nvim
+
+echo "==> Linking tmux config..."
+[[ -e ~/.config/tmux && ! -L ~/.config/tmux ]] && rm -rf ~/.config/tmux
+ln -sfn "$DOTFILES/config/tmux" ~/.config/tmux
+
+echo "==> Restoring zsh config..."
+cp "$DOTFILES/home/.zshrc" ~/.zshrc
+
+echo "==> Restoring tmux-sessionizer..."
+mkdir -p ~/.local/bin
+cp "$DOTFILES/home/.local/bin/tmux-sessionizer" ~/.local/bin/tmux-sessionizer
+chmod +x ~/.local/bin/tmux-sessionizer
 
 echo ""
 echo "Restore complete. Log out and back in for all changes to take effect."

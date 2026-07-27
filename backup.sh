@@ -24,6 +24,17 @@ cp ~/.config/ghostty/config "$DOTFILES/config/ghostty/config"
 echo "==> Backing up git config..."
 cp ~/.config/git/config "$DOTFILES/config/git/config"
 
+echo "==> Backing up zsh config..."
+mkdir -p "$DOTFILES/home"
+cp ~/.zshrc "$DOTFILES/home/.zshrc"
+
+echo "==> Backing up tmux-sessionizer..."
+mkdir -p "$DOTFILES/home/.local/bin"
+cp ~/.local/bin/tmux-sessionizer "$DOTFILES/home/.local/bin/tmux-sessionizer"
+
+echo "==> Checking nvim/tmux submodule state..."
+git -C "$DOTFILES" submodule foreach 'git diff --quiet && git diff --cached --quiet || echo "  WARNING: uncommitted changes in $name -- commit/push those separately, then rerun backup.sh"'
+
 echo "==> Committing..."
 cd "$DOTFILES"
 git add -A

@@ -107,6 +107,7 @@ omarchy-keyring
 omarchy-nvim
 omarchy-walker
 pamixer
+pika-backup
 pinta
 pipewire
 pipewire-alsa
@@ -141,6 +142,7 @@ swayosd
 system-config-printer
 tesseract
 tesseract-data-eng
+timeshift
 tldr
 tmux
 tobi-try
@@ -172,3 +174,6 @@ yaru-icon-theme
 yay
 zoxide
 zram-generator
+zsh-autocomplete
+zsh-autosuggestions
+zsh-syntax-highlighting
