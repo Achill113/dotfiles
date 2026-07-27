@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal system configuration for an Arch Linux + [Omarchy](https://omarchy.app) machine. Snapshot-based (not symlink-managed, except where noted) — `backup.sh` pulls live config into this repo, `restore.sh` pushes it back out on a fresh install.
+Personal system configuration, used on both Arch Linux + [Omarchy](https://omarchy.app) and macOS. Snapshot-based (not symlink-managed, except where noted) — `backup.sh` pulls live config into this repo, `restore.sh` pushes it back out on a fresh install.
 
 ## Setup on a new machine
 
@@ -9,9 +9,11 @@ git clone --recurse-submodules git@github.com:Achill113/dotfiles.git ~/dotfiles
 bash ~/dotfiles/restore.sh
 ```
 
-Prerequisites: Arch Linux installed, then Omarchy (`curl -sL omarchy.app | bash`).
+Prerequisites:
+- **Linux**: Arch Linux installed, then Omarchy (`curl -sL omarchy.app | bash`).
+- **macOS**: Xcode Command Line Tools (`xcode-select --install`).
 
-`restore.sh` installs pacman/AUR packages from `packages/`, copies configs into place, links `nvim`/`tmux`, and sets the saved Omarchy theme.
+`restore.sh` detects the OS via `uname`. It installs Homebrew if missing, then Homebrew packages from `packages/Brewfile` on both platforms; on Linux it additionally installs pacman/AUR packages from `packages/`, restores Omarchy config, and sets the saved theme. On both platforms it copies Ghostty/git config into place, links `nvim`/`tmux`, and restores `.zshrc`/`tmux-sessionizer`.
 
 ## Updating the backup
 
@@ -22,14 +24,17 @@ bash ~/dotfiles/backup.sh
 git push
 ```
 
-This exports installed package lists, rsyncs/copies the tracked configs, and warns if the `nvim`/`tmux` submodules have uncommitted changes (commit/push those in their own repos first).
+This exports the Homebrew package list (both platforms) and, on Linux, the pacman/AUR lists and Omarchy config; copies the tracked configs; and warns if the `nvim`/`tmux` submodules have uncommitted changes (commit/push those in their own repos first).
 
 ## Layout
 
-- `config/` — mirrors `~/.config/`: `omarchy` (branding/extensions/hooks/theme), `ghostty`, `git`.
+- `config/` — mirrors `~/.config/`: `ghostty`, `git` (both platforms), `omarchy` (Linux only — branding/extensions/hooks/theme).
 - `config/nvim`, `config/tmux` — **git submodules** pointing at [`Achill113/nvim`](https://github.com/Achill113/nvim) and [`Achill113/tmux`](https://github.com/Achill113/tmux), each an independently versioned repo. `~/.config/nvim` and `~/.config/tmux` are symlinks into these paths, so editing files there commits/pushes directly to the submodule's own repo — no extra copy step.
 - `home/` — mirrors `$HOME` directly: `.zshrc`, `.local/bin/tmux-sessionizer`.
-- `packages/pacman.txt`, `packages/aur.txt` — full package lists (`pacman -Qqe` / `pacman -Qqm`), reinstalled verbatim by `restore.sh`.
+- `packages/Brewfile` — Homebrew packages, cross-platform (`brew bundle dump`/`brew bundle`).
+- `packages/pacman.txt`, `packages/aur.txt` — Linux-only, full package lists (`pacman -Qqe` / `pacman -Qqm`), reinstalled verbatim by `restore.sh`.
+
+`.zshrc` itself is OS-agnostic: it locates Homebrew by checking `/opt/homebrew` (Apple Silicon), `/usr/local` (Intel Mac), and `/home/linuxbrew/.linuxbrew` (Linux) in order, sources zsh-autosuggestions/zsh-syntax-highlighting from `$(brew --prefix)`, and skips Omarchy-specific setup entirely when `~/.local/share/omarchy` doesn't exist.
 
 ## Notes
 
