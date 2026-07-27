@@ -8,7 +8,7 @@ A snapshot-based dotfiles repo for a personal Arch Linux + Omarchy machine. It i
 
 ## Commands
 
-- `bash backup.sh` — snapshot current live system config *into* this repo (pacman/AUR package lists, Omarchy/fish/ghostty/git config), then commits locally with a timestamped message (`backup: YYYY-MM-DD HH:MM`). Does not push.
+- `bash backup.sh` — snapshot current live system config *into* this repo (pacman/AUR package lists, Omarchy/ghostty/git config), then commits locally with a timestamped message (`backup: YYYY-MM-DD HH:MM`). Does not push.
 - `bash restore.sh` — apply this repo's config back *onto* a machine (install packages, copy configs into `~/.config`, symlink `nvim`/`tmux`, restore `.zshrc` and `tmux-sessionizer`, set the saved Omarchy theme). Requires Omarchy already installed; exits with an error otherwise.
 
 Both scripts are idempotent and safe to rerun. `DOTFILES` in each script resolves to the script's own directory, so they work regardless of cwd.
@@ -17,7 +17,7 @@ Both scripts are idempotent and safe to rerun. `DOTFILES` in each script resolve
 
 Two distinct sync mechanisms are used for two different kinds of tracked config, and it matters which one applies when editing a given path:
 
-1. **Copy-based** (`config/omarchy`, `config/fish`, `config/git`, `config/ghostty`, `home/.zshrc`, `home/.local/bin/tmux-sessionizer`): plain files in this repo. `backup.sh` copies/rsyncs *from* the live location *into* the repo; `restore.sh` copies the other direction. Editing the live file (e.g. `~/.zshrc`) does nothing to this repo until `backup.sh` runs.
+1. **Copy-based** (`config/omarchy`, `config/git`, `config/ghostty`, `home/.zshrc`, `home/.local/bin/tmux-sessionizer`): plain files in this repo. `backup.sh` copies/rsyncs *from* the live location *into* the repo; `restore.sh` copies the other direction. Editing the live file (e.g. `~/.zshrc`) does nothing to this repo until `backup.sh` runs.
 
 2. **Submodule + symlink** (`config/nvim`, `config/tmux`): each is a git submodule pointing at its own independently-versioned repo (`Achill113/nvim`, `Achill113/tmux`). `~/.config/nvim` and `~/.config/tmux` on a live machine are **symlinks** into these submodule paths, not copies. Editing files under `~/.config/nvim` or `~/.config/tmux` edits the submodule's working tree directly — commit/push happens from *inside* that path against its own remote, independent of this repo's history. `backup.sh` only checks whether a submodule has uncommitted changes (and warns) — it does not commit within submodules. The pointer this repo records (which commit each submodule is pinned to) only advances when `git add`/`git commit` runs in the top-level dotfiles repo after the submodule itself is already pushed.
 

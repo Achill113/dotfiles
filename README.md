@@ -26,7 +26,7 @@ This exports installed package lists, rsyncs/copies the tracked configs, and war
 
 ## Layout
 
-- `config/` — mirrors `~/.config/`: `omarchy` (branding/extensions/hooks/theme), `fish`, `ghostty`, `git`.
+- `config/` — mirrors `~/.config/`: `omarchy` (branding/extensions/hooks/theme), `ghostty`, `git`.
 - `config/nvim`, `config/tmux` — **git submodules** pointing at [`Achill113/nvim`](https://github.com/Achill113/nvim) and [`Achill113/tmux`](https://github.com/Achill113/tmux), each an independently versioned repo. `~/.config/nvim` and `~/.config/tmux` are symlinks into these paths, so editing files there commits/pushes directly to the submodule's own repo — no extra copy step.
 - `home/` — mirrors `$HOME` directly: `.zshrc`, `.local/bin/tmux-sessionizer`.
 - `packages/pacman.txt`, `packages/aur.txt` — full package lists (`pacman -Qqe` / `pacman -Qqm`), reinstalled verbatim by `restore.sh`.

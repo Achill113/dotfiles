@@ -43,11 +43,6 @@ if [[ -n "$THEME" ]]; then
   omarchy-theme-set "$THEME"
 fi
 
-echo "==> Restoring fish config..."
-mkdir -p ~/.config/fish/conf.d
-cp -a "$DOTFILES/config/fish/conf.d/." ~/.config/fish/conf.d/
-[[ -f "$DOTFILES/config/fish/config.fish" ]] && cp "$DOTFILES/config/fish/config.fish" ~/.config/fish/config.fish || true
-
 echo "==> Restoring Ghostty config..."
 cp "$DOTFILES/config/ghostty/config" ~/.config/ghostty/config
 

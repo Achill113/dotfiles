@@ -14,10 +14,6 @@ rsync -a --delete ~/.config/omarchy/branding/ "$DOTFILES/config/omarchy/branding
 rsync -a --delete ~/.config/omarchy/extensions/ "$DOTFILES/config/omarchy/extensions/"
 rsync -a --delete ~/.config/omarchy/hooks/ "$DOTFILES/config/omarchy/hooks/"
 
-echo "==> Backing up fish config..."
-rsync -a --delete ~/.config/fish/conf.d/ "$DOTFILES/config/fish/conf.d/"
-[[ -f ~/.config/fish/config.fish ]] && cp ~/.config/fish/config.fish "$DOTFILES/config/fish/config.fish" || true
-
 echo "==> Backing up Ghostty config..."
 cp ~/.config/ghostty/config "$DOTFILES/config/ghostty/config"
 
