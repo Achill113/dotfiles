@@ -13,7 +13,7 @@ Prerequisites:
 - **Linux**: Arch Linux installed, then Omarchy (`curl -sL omarchy.app | bash`).
 - **macOS**: Xcode Command Line Tools (`xcode-select --install`).
 
-`restore.sh` detects the OS via `uname`. It installs Homebrew if missing, then Homebrew packages from `packages/Brewfile` on both platforms; on Linux it additionally installs pacman/AUR packages from `packages/`, restores Omarchy config, and sets the saved theme. On both platforms it copies Ghostty/git config into place, links `nvim`/`tmux`, and restores `.zshrc`/`tmux-sessionizer`.
+`restore.sh` detects the OS via `uname`. It installs Homebrew if missing, then Homebrew packages from `packages/Brewfile` on both platforms; on Linux it additionally installs pacman/AUR packages from `packages/`, restores Omarchy config, and sets the saved theme. On both platforms it copies Ghostty/git config into place, links `nvim`/`tmux`/`herdr` (plus the herdr helper scripts in `~/.local/bin`), and restores `.zshrc`/`tmux-sessionizer`.
 
 ## Updating the backup
 
@@ -24,12 +24,12 @@ bash ~/dotfiles/backup.sh
 git push
 ```
 
-This exports the Homebrew package list (both platforms) and, on Linux, the pacman/AUR lists and Omarchy config; copies the tracked configs; and warns if the `nvim`/`tmux` submodules have uncommitted changes (commit/push those in their own repos first).
+This exports the Homebrew package list (both platforms) and, on Linux, the pacman/AUR lists and Omarchy config; copies the tracked configs; and warns if the `nvim`/`tmux`/`herdr` submodules have uncommitted changes (commit/push those in their own repos first).
 
 ## Layout
 
 - `config/` — mirrors `~/.config/`: `ghostty`, `git` (both platforms), `omarchy` (Linux only — branding/extensions/hooks/theme).
-- `config/nvim`, `config/tmux` — **git submodules** pointing at [`Achill113/nvim`](https://github.com/Achill113/nvim) and [`Achill113/tmux`](https://github.com/Achill113/tmux), each an independently versioned repo. `~/.config/nvim` and `~/.config/tmux` are symlinks into these paths, so editing files there commits/pushes directly to the submodule's own repo — no extra copy step.
+- `config/nvim`, `config/tmux`, `config/herdr` — **git submodules** pointing at [`Achill113/nvim`](https://github.com/Achill113/nvim), [`Achill113/tmux`](https://github.com/Achill113/tmux) and `Achill113/herdr-config` (private, cloned over SSH), each an independently versioned repo. `~/.config/nvim`, `~/.config/tmux` and `~/.config/herdr` are symlinks into these paths, so editing files there commits/pushes directly to the submodule's own repo — no extra copy step.
 - `home/` — mirrors `$HOME` directly: `.zshrc`, `.local/bin/tmux-sessionizer`.
 - `packages/Brewfile` — Homebrew packages, cross-platform (`brew bundle dump`/`brew bundle`).
 - `packages/pacman.txt`, `packages/aur.txt` — Linux-only, full package lists (`pacman -Qqe` / `pacman -Qqm`), reinstalled verbatim by `restore.sh`.
@@ -39,4 +39,5 @@ This exports the Homebrew package list (both platforms) and, on Linux, the pacma
 ## Notes
 
 - `tmux/plugins/` (installed via TPM) lives inside the `config/tmux` submodule but is gitignored there — regenerated on demand, not backed up.
-- Bumping the pinned `nvim`/`tmux` submodule commit happens automatically the next time `backup.sh` runs after you've pushed changes in those repos.
+- `~/.local/bin/herdr-navigate` and `~/.local/bin/herdr-sessionizer` are symlinks into `config/herdr/bin/`. The `herdr` binary itself is not tracked.
+- Bumping the pinned `nvim`/`tmux`/`herdr` submodule commit happens automatically the next time `backup.sh` runs after you've pushed changes in those repos.

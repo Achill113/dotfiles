@@ -34,7 +34,7 @@ echo "==> Backing up tmux-sessionizer..."
 mkdir -p "$DOTFILES/home/.local/bin"
 cp ~/.local/bin/tmux-sessionizer "$DOTFILES/home/.local/bin/tmux-sessionizer"
 
-echo "==> Checking nvim/tmux submodule state..."
+echo "==> Checking submodule state..."
 git -C "$DOTFILES" submodule foreach 'git diff --quiet && git diff --cached --quiet || echo "  WARNING: uncommitted changes in $name -- commit/push those separately, then rerun backup.sh"'
 
 echo "==> Committing..."

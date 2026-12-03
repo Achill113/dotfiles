@@ -85,5 +85,12 @@ mkdir -p ~/.local/bin
 cp "$DOTFILES/home/.local/bin/tmux-sessionizer" ~/.local/bin/tmux-sessionizer
 chmod +x ~/.local/bin/tmux-sessionizer
 
+echo "==> Linking herdr config..."
+[[ -e ~/.config/herdr && ! -L ~/.config/herdr ]] && rm -rf ~/.config/herdr
+ln -sfn "$DOTFILES/config/herdr" ~/.config/herdr
+for script in herdr-navigate herdr-sessionizer; do
+  ln -sfn "$DOTFILES/config/herdr/bin/$script" ~/.local/bin/$script
+done
+
 echo ""
 echo "Restore complete. Log out and back in for all changes to take effect."
