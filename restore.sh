@@ -98,6 +98,8 @@ echo "==> Restoring tmux-sessionizer..."
 mkdir -p ~/.local/bin
 cp "$DOTFILES/home/.local/bin/tmux-sessionizer" ~/.local/bin/tmux-sessionizer
 chmod +x ~/.local/bin/tmux-sessionizer
+mkdir -p ~/.config/tmux-sessionizer
+cp "$DOTFILES/config/tmux-sessionizer/tmux-sessionizer.conf" ~/.config/tmux-sessionizer/tmux-sessionizer.conf
 
 echo "==> Linking herdr config..."
 [[ -e ~/.config/herdr && ! -L ~/.config/herdr ]] && rm -rf ~/.config/herdr
