@@ -1,0 +1,7 @@
+# Hand-maintained: macOS-only packages, installed by restore.sh on macOS and filtered out of Brewfile by backup.sh.
+tap "felixkratz/formulae"
+tap "nikitabobko/tap"
+# A window border system for macOS
+brew "felixkratz/formulae/borders"
+# AeroSpace is an i3-like tiling window manager for macOS
+cask "nikitabobko/tap/aerospace"

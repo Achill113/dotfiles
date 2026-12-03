@@ -7,6 +7,14 @@ OS="$(uname)"
 
 echo "==> Exporting Homebrew package list..."
 brew bundle dump --force --file="$DOTFILES/packages/Brewfile"
+# Keep macOS-only entries (and their description comments) out of the cross-platform Brewfile.
+awk 'NR == FNR { if (match($0, /^(tap|brew|cask) "[^"]+"/)) macos[substr($0, RSTART, RLENGTH)] = 1; next }
+     /^#/ { pending = pending $0 "\n"; next }
+     match($0, /^(tap|brew|cask) "[^"]+"/) && (substr($0, RSTART, RLENGTH) in macos) { pending = ""; next }
+     { printf "%s", pending; pending = ""; print }
+     END { printf "%s", pending }' \
+  "$DOTFILES/packages/Brewfile.macos" "$DOTFILES/packages/Brewfile" > "$DOTFILES/packages/Brewfile.tmp"
+mv "$DOTFILES/packages/Brewfile.tmp" "$DOTFILES/packages/Brewfile"
 
 if [[ "$OS" == "Linux" ]]; then
   echo "==> Exporting pacman package lists..."

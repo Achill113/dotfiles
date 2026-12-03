@@ -32,6 +32,7 @@ This exports the Homebrew package list (both platforms) and, on Linux, the pacma
 - `config/nvim`, `config/tmux`, `config/herdr` — **git submodules** pointing at [`Achill113/nvim`](https://github.com/Achill113/nvim), [`Achill113/tmux`](https://github.com/Achill113/tmux) and `Achill113/herdr-config` (private, cloned over SSH), each an independently versioned repo. `~/.config/nvim`, `~/.config/tmux` and `~/.config/herdr` are symlinks into these paths, so editing files there commits/pushes directly to the submodule's own repo — no extra copy step.
 - `home/` — mirrors `$HOME` directly: `.zshrc`, `.local/bin/tmux-sessionizer`, `.aerospace.toml` (macOS only).
 - `packages/Brewfile` — Homebrew packages, cross-platform (`brew bundle dump`/`brew bundle`).
+- `packages/Brewfile.macos` — hand-maintained macOS-only packages (AeroSpace, borders). `restore.sh` trusts their taps and installs them on macOS only; `backup.sh` strips them from `packages/Brewfile` after dumping so Linux never tries to install them.
 - `packages/pacman.txt`, `packages/aur.txt` — Linux-only, full package lists (`pacman -Qqe` / `pacman -Qqm`), reinstalled verbatim by `restore.sh`.
 
 `.zshrc` itself is OS-agnostic: it locates Homebrew by checking `/opt/homebrew` (Apple Silicon), `/usr/local` (Intel Mac), and `/home/linuxbrew/.linuxbrew` (Linux) in order, sources zsh-autosuggestions/zsh-syntax-highlighting from `$(brew --prefix)`, and skips Omarchy-specific setup entirely when `~/.local/share/omarchy` doesn't exist.

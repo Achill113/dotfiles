@@ -48,6 +48,12 @@ fi
 echo "==> Installing Homebrew packages..."
 brew bundle --file="$DOTFILES/packages/Brewfile"
 
+if [[ "$OS" != "Linux" ]]; then
+  echo "==> Installing macOS-only Homebrew packages..."
+  grep -oE '^tap "[^"]+"' "$DOTFILES/packages/Brewfile.macos" | cut -d'"' -f2 | xargs brew trust --tap
+  brew bundle --file="$DOTFILES/packages/Brewfile.macos"
+fi
+
 if [[ "$OS" == "Linux" ]]; then
   echo "==> Restoring Omarchy config..."
   cp -a "$DOTFILES/config/omarchy/branding/." ~/.config/omarchy/branding/
