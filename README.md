@@ -28,7 +28,7 @@ This exports the Homebrew package list (both platforms) and, on Linux, the pacma
 
 ## Layout
 
-- `config/` — mirrors `~/.config/`: `ghostty`, `git` (both platforms), `omarchy` (Linux only — branding/extensions/hooks/theme), `borders` (macOS only — JankyBorders, launched by AeroSpace), `tmux-sessionizer` (shared by `tmux-sessionizer` and `herdr-sessionizer`).
+- `config/` — mirrors `~/.config/`: `ghostty`, `git` (both platforms), `omarchy` (Linux only — branding/extensions/hooks/theme), `borders` (macOS only — JankyBorders, launched by AeroSpace), `tmux-sessionizer` (shared by `tmux-sessionizer` and `herdr-sessionizer`; machine-specific search paths go in an untracked `~/.config/tmux-sessionizer/tmux-sessionizer.local.conf` as `TS_EXTRA_SEARCH_PATHS=(...)`).
 - `config/nvim`, `config/tmux`, `config/herdr` — **git submodules** pointing at [`Achill113/nvim`](https://github.com/Achill113/nvim), [`Achill113/tmux`](https://github.com/Achill113/tmux) and `Achill113/herdr-config` (private, cloned over SSH), each an independently versioned repo. `~/.config/nvim`, `~/.config/tmux` and `~/.config/herdr` are symlinks into these paths, so editing files there commits/pushes directly to the submodule's own repo — no extra copy step.
 - `home/` — mirrors `$HOME` directly: `.zshrc`, `.local/bin/tmux-sessionizer`, `.aerospace.toml` (macOS only).
 - `packages/Brewfile` — Homebrew packages, cross-platform (`brew bundle dump`/`brew bundle`).
