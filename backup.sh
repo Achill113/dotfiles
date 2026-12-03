@@ -20,6 +20,13 @@ if [[ "$OS" == "Linux" ]]; then
   rsync -a --delete ~/.config/omarchy/hooks/ "$DOTFILES/config/omarchy/hooks/"
 fi
 
+if [[ "$OS" != "Linux" ]]; then
+  echo "==> Backing up AeroSpace + borders config..."
+  cp ~/.aerospace.toml "$DOTFILES/home/.aerospace.toml"
+  mkdir -p "$DOTFILES/config/borders"
+  cp ~/.config/borders/bordersrc "$DOTFILES/config/borders/bordersrc"
+fi
+
 echo "==> Backing up Ghostty config..."
 cp ~/.config/ghostty/config "$DOTFILES/config/ghostty/config"
 

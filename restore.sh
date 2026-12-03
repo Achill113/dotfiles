@@ -61,6 +61,14 @@ if [[ "$OS" == "Linux" ]]; then
   fi
 fi
 
+if [[ "$OS" != "Linux" ]]; then
+  echo "==> Restoring AeroSpace + borders config..."
+  cp "$DOTFILES/home/.aerospace.toml" ~/.aerospace.toml
+  mkdir -p ~/.config/borders
+  cp "$DOTFILES/config/borders/bordersrc" ~/.config/borders/bordersrc
+  chmod +x ~/.config/borders/bordersrc
+fi
+
 echo "==> Restoring Ghostty config..."
 mkdir -p ~/.config/ghostty
 cp "$DOTFILES/config/ghostty/config" ~/.config/ghostty/config
