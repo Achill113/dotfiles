@@ -49,14 +49,14 @@ if command -v fzf &> /dev/null && command -v brew &> /dev/null; then
   source "$(brew --prefix)/opt/fzf/shell/key-bindings.zsh" 2>/dev/null
 fi
 
-# Sessionizer: C-f outside tmux
+# Sessionizer: C-f outside tmux (inside herdr, herdr's own binding takes over)
 if [[ -z "$TMUX" ]]; then
-  tmux-sessionizer-widget() {
-    BUFFER="tmux-sessionizer"
+  herdr-sessionizer-widget() {
+    BUFFER="herdr-sessionizer"
     zle accept-line
   }
-  zle -N tmux-sessionizer-widget
-  bindkey '^f' tmux-sessionizer-widget
+  zle -N herdr-sessionizer-widget
+  bindkey '^f' herdr-sessionizer-widget
 fi
 
 # Autosuggestions + syntax highlighting (syntax highlighting must be sourced last)
@@ -64,3 +64,13 @@ if command -v brew &> /dev/null; then
   source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" 2>/dev/null
   source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" 2>/dev/null
 fi
+
+# Language toolchains (Homebrew)
+export PATH="/opt/homebrew/opt/ruby/bin:/opt/homebrew/lib/ruby/gems/4.0.0/bin:/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$HOME/go/bin:$PATH"
+export DOTNET_ROOT="/opt/homebrew/opt/dotnet/libexec"
+
+# Android SDK (installed via Homebrew command-line tools)
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
+export ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865
+export PATH=$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$JAVA_HOME/bin:$PATH

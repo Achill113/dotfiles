@@ -1,10 +1,80 @@
+tap "dimentium/autoraise"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Container runtimes on MacOS (and Linux) with minimal setup
+brew "colima"
+# Pack, ship and run any application as a lightweight container
+brew "docker"
+# Docker CLI plugin for extended build capabilities with BuildKit
+brew "docker-buildx"
+# Isolated development environments using Docker
+brew "docker-compose"
+# .NET Core
+brew "dotnet"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # GitHub command-line tool
 brew "gh"
+# Distributed revision control system
+brew "git"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Development kit for the Java programming language
+brew "openjdk@17"
+# Object-relational database system
+brew "postgresql@17", restart_service: :changed, link: true
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.15"
+# Powerful, clean, object-oriented scripting language
+brew "ruby"
+# Rust toolchain installer
+brew "rustup"
+# Terminal multiplexer
+brew "tmux"
+# Parser generator tool
+brew "tree-sitter-cli"
+# Language for application scale JavaScript development
+brew "typescript"
 # UNIX shell (command interpreter)
 brew "zsh"
 # Fish-like fast/unobtrusive autosuggestions for zsh
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
-go "cmd/go"
-go "cmd/gofmt"
+# Focus-follows-mouse for MacOS
+brew "dimentium/autoraise/autoraise", trusted: true
+# Command-line tools for building and debugging Android apps
+cask "android-commandlinetools"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# JetBrains Mono patched with Nerd Fonts developer icons
+cask "font-jetbrains-mono-nerd-font"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Desktop sync client for Nextcloud software products
+cask "nextcloud"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
+go "github.com/klauspost/asmfmt/cmd/asmfmt"
+go "github.com/go-delve/delve/cmd/dlv"
+go "github.com/kisielk/errcheck"
+go "github.com/davidrjenni/reftools/cmd/fillstruct"
+go "github.com/rogpeppe/godef"
+go "golang.org/x/tools/cmd/goimports"
+go "github.com/golangci/golangci-lint/v2/cmd/golangci-lint"
+go "github.com/fatih/gomodifytags"
+go "golang.org/x/tools/gopls"
+go "github.com/jstemmer/gotags"
+go "github.com/koron/iferr"
+go "github.com/josharian/impl"
+go "github.com/fatih/motion"
+go "github.com/mgechev/revive"
+go "honnef.co/go/tools/cmd/staticcheck"
+cargo "dioxus-cli"
+cargo "just"

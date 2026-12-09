@@ -18,7 +18,6 @@ gtk-toolbar-style = flat
 cursor-style = "block"
 cursor-style-blink = false
 
-command = /home/linuxbrew/.linuxbrew/opt/zsh/bin/zsh
 
 # Cursor styling + SSH session terminfo
 # (all shell integration options must be passed together)
